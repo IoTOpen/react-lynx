@@ -90,6 +90,24 @@ describe('useOAuth2Consent', () => {
         await result.current.consent(['openid']);
 
         expect(mocks.consentOAuth2Authorization).toHaveBeenCalledWith({ client_id: 'client-1', scope: 'openid', state: 'abc' });
+        expect(result.current.resource).toBe('');
+    });
+
+    it('exposes the requested resource and sends the one it exposes', async () => {
+        window.history.replaceState(null, '', '/oauth2?client_id=client-1&scope=openid' +
+            '&resource=https%3A%2F%2Fmcp.example.com%2Fmcp&resource=https%3A%2F%2Fother.example.com%2Fmcp');
+        mocks.getOAuth2PublicClient.mockResolvedValue(publicClient);
+        mocks.consentOAuth2Authorization.mockResolvedValue({ redirect_to: 'http://127.0.0.1:5000/callback' });
+
+        const { result } = renderHook(() => useOAuth2Consent(), { wrapper });
+        await waitFor(() => expect(result.current.loading).toBe(false));
+
+        expect(result.current.resource).toBe('https://mcp.example.com/mcp');
+        await result.current.consent(['openid']);
+
+        expect(mocks.consentOAuth2Authorization).toHaveBeenCalledWith({
+            client_id: 'client-1', scope: 'openid', resource: 'https://mcp.example.com/mcp',
+        });
     });
 });
 

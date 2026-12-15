@@ -9,6 +9,9 @@ export const useOAuth2Consent = () => {
     const [requestedScopes, setRequestedScopes] = useState<string[]>([]);
     const [params] = useState(new URLSearchParams(window.location.search));
     const clientId = params.get('client_id') ?? '';
+    // The resource (RFC 8707), such as an MCP server URL, that the client wants a token for.
+    // Lynx API checks it against the client's allowed resources.
+    const resource = params.get('resource') ?? '';
     const [client, setClient] = useState<OAuth2PublicClient>(zero.getOAuth2PublicClient());
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<ErrorResponse | undefined>();
@@ -42,8 +45,12 @@ export const useOAuth2Consent = () => {
         const consentObject = Object.fromEntries(params);
 
         consentObject['scope'] = scope.join(' ');
+        // Send the resource the page shows. With a repeated parameter, fromEntries keeps the last one.
+        if (resource) {
+            consentObject['resource'] = resource;
+        }
         return lynxClient.consentOAuth2Authorization(consentObject);
-    }, [lynxClient, params]);
+    }, [lynxClient, params, resource]);
 
     useEffect(() => {
         void Promise.resolve().then(() => setRequestedScopes(params.get('scope')?.split(' ').filter(Boolean) ?? []));
@@ -53,6 +60,7 @@ export const useOAuth2Consent = () => {
         consent,
         client,
         requestedScopes,
+        resource,
         loading,
         error,
     };
