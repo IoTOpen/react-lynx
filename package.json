@@ -26,8 +26,8 @@
     "prepublishOnly": "pnpm run lint && pnpm run test",
     "dev": "vite",
     "release:check": "pnpm test --run && pnpm lint && pnpm run build && node scripts/verify-dist.cjs",
-    "publish:prerelease": "pnpm version prerelease --preid=rc && pnpm publish --tag rc",
-    "publish:release": "pnpm run release:check && pnpm version patch && pnpm publish --tag latest && git push --follow-tags"
+    "publish:prerelease": "pnpm version prerelease --preid=rc && pnpm publish --no-git-checks --tag rc",
+    "publish:release": "pnpm run release:check && pnpm version patch && pnpm publish --no-git-checks --tag latest && git push --follow-tags"
   },
   "publishConfig": {
     "access": "public"
