@@ -13,7 +13,8 @@ export const useOAuth2Client = (id: string) => {
         setLoading(true);
         lynxClient.getOAuth2Client(id).then(fetchedClient => {
             setError((err) => err !== undefined ? undefined : err);
-            setClient(fetchedClient);
+            // Lynx API sets public to false when a PUT leaves it out, so make sure it is always sent.
+            setClient({ ...zero.getOAuth2Client(), ...fetchedClient });
         }).catch(e => {
             setError(e as ErrorResponse);
         }).finally(() => {

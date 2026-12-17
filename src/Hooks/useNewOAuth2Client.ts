@@ -7,6 +7,7 @@ import { useGlobalLynxClient } from '../Contexts';
 export interface OAuth2ClientTemplate {
     name?: string
     trusted?: boolean
+    public?: boolean
     allowed_scopes?: string[]
     icon_uri?: string
     tos_uri?: string

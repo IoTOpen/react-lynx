@@ -5,6 +5,8 @@
 [![React](https://img.shields.io/badge/React-18%20%7C%2019-149eca?style=flat-square&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
+Latest version: [1.1.1 on npm](https://www.npmjs.com/package/@iotopen/react-lynx?activeTab=versions)
+
 > React hooks and context providers for the [IoT Open Lynx API](https://github.com/IoTOpen/node-lynx).
 
 React Lynx wraps `@iotopen/node-lynx` in an idiomatic React API. It provides a
